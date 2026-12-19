@@ -397,12 +397,12 @@ Self-service endpoints не входят в public OpenAPI v1, но имеют �
 
 - Каждый API request получает/продолжает `X-Request-Id`.
 - MCP передаёт тот же request id в REST и включает его в безопасную ошибку.
-- Audit хранит: organizationId, membershipId, tokenId, operation, resource ids, idempotency key для writes, outcome/error code, status, duration и createdAt.
+- Для каждого запроса, прошедшего token authentication, audit хранит: organizationId, membershipId, tokenId, operation, resource ids, idempotency key для writes, outcome/error code, status, duration и createdAt. Попытки с отсутствующим/невалидным token учитываются только в redacted security logs/metrics, потому что безопасной actor identity ещё нет.
 - Request body, comment body, token secret и Authorization header в audit/log не попадают.
-- Rate limit считается по token id, затем по IP как защитный fallback.
+- Rate limit считается по SHA-256 digest token secret, затем по IP как защитный fallback.
 - Метрики: latency/error rate по operation, auth failures, scope denials, idempotent replays и upstream timeouts.
 
-Application limit фиксирован: 120 units на token за 60 секунд. Read/context расходует 1 unit, write — 4 units, то есть не более примерно 30 writes/minute. Cloudflare Workers Rate Limiting binding использует token id как key и является приблизительным per-location ограничением; это сознательно не strict global quota. При отказе ответ содержит `429`, `Retry-After: 60` и стабильный error envelope. До успешной аутентификации продолжает действовать существующий IP fallback, чтобы не позволять подбор token без ограничения.
+Application limit фиксирован: 120 units на token за 60 секунд. Read/context расходует 1 unit, write — 4 units, то есть не более примерно 30 writes/minute. Cloudflare Workers Rate Limiting binding использует digest token secret как key и является приблизительным per-location ограничением; это сознательно не strict global quota. При отказе ответ содержит `429`, `Retry-After: 60` и стабильный error envelope. До успешной аутентификации продолжает действовать существующий IP fallback, чтобы не позволять подбор token без ограничения.
 
 ## 11. `belf-mcp`
 

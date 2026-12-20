@@ -3,6 +3,8 @@ site_url: https://docs.belf.uz/
 site_description: REST API и MCP для безопасной интеграции с BELF.
 docs_dir: docs
 strict: true
+exclude_docs: |
+  superpowers/
 
 theme:
   name: material

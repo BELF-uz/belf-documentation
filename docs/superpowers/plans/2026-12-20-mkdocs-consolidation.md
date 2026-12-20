@@ -147,6 +147,6 @@ Search both repositories for Docusaurus, production `/docs/`, unsupported fixed 
 
 Repeat the complete commands from both tasks and inspect clean `git diff --check` results.
 
-- [ ] **Step 3: Update draft pull requests**
+- [x] **Step 3: Update draft pull requests**
 
 Push MkDocs changes to the existing documentation draft PR, create a separate draft PR for `Belf.uz`, and attach both to the work session. Do not deploy.

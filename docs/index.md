@@ -7,5 +7,22 @@
 BELF core работает в браузере без desktop client. Установленный клиент может
 понадобиться только отдельному модулю `employee-monitoring`.
 
-Полные руководства и справочник endpoint’ов добавляются в навигацию сайта по
-мере выпуска интеграций v1.
+## Начните здесь
+
+- [Быстрый старт](getting-started/index.md) — создать собственный token, вызвать
+  `/me`, прочитать проект и безопасно выполнить одну запись.
+- [Токены, scopes и роли](getting-started/tokens-and-scopes.md) — точная модель
+  авторизации.
+- [REST API](getting-started/rest-api.md) — copy-paste-safe curl examples.
+- [Remote MCP](mcp/remote.md) и [stdio MCP](mcp/stdio.md) — один tool layer с
+  разными transports.
+
+## Контракт и коллекция
+
+- [OpenAPI 1.0.0](downloads/integrations-v1.openapi.json)
+- [Postman collection](downloads/belf-integrations-v1.postman_collection.json)
+- [Справочник ошибок](reference/errors.md)
+
+Контракт, generated reference и downloads проверяются offline при каждом
+изменении. Ручная документация не добавляет endpoints, fields или error codes,
+которых нет в OpenAPI.

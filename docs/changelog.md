@@ -13,7 +13,7 @@
 
 Release evidence:
 
-- `belf-saas`: `864e89dbb65fdd115f33d2ab42d5f15ce9f0cf59`
+- `belf-saas`: `e3d8b8142a65f19d3ac4bdfa0108c8641df6eb12`
 - API version: `1.0.0`
 - OpenAPI SHA-256:
   `d8ef2b416a1f9a6c350a2d6c3f3dd4da474f09224e6f721ded3781d86fe5703e`

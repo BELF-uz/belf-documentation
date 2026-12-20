@@ -18,7 +18,7 @@ python3 -m venv .venv
 ```bash
 .venv/bin/python scripts/sync_contract.py \
   --source-dir /absolute/path/to/belf-saas \
-  --ref 864e89dbb65fdd115f33d2ab42d5f15ce9f0cf59
+  --ref e3d8b8142a65f19d3ac4bdfa0108c8641df6eb12
 ```
 
 После intentional contract change перегенерируйте оба артефакта:

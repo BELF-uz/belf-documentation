@@ -143,9 +143,9 @@ curl -X POST -H "Idempotency-Key: $BELF_REQUEST_ID" https://cloud.belf.uz/api/v1
         self.assertIn("secrets.CLOUDFLARE_API_TOKEN", deploy)
         self.assertIn("secrets.CLOUDFLARE_ACCOUNT_ID", deploy)
 
-        self.assertIn("864e89dbb65fdd115f33d2ab42d5f15ce9f0cf59", release)
+        self.assertIn("e3d8b8142a65f19d3ac4bdfa0108c8641df6eb12", release)
         self.assertIn("d8ef2b416a1f9a6c350a2d6c3f3dd4da474f09224e6f721ded3781d86fe5703e", release)
-        self.assertIn("4b8f5f51e2677a0d0c60460c352a8a27fb00d55e8af681d7486f272e7626fa0a", release)
+        self.assertIn("1a42af2a0c75fa1b364caac7a261dc02a260401ea37f3071a5e9280a22666389", release)
         self.assertEqual(check_release_lock(ROOT), [])
 
 

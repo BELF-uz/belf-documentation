@@ -96,21 +96,21 @@ Commit the test, pages, navigation, spec, and plan as one independently valid do
 - Consumes: canonical docs origin `https://docs.belf.uz/` from Task 1.
 - Produces: a marketing build with no Docusaurus runtime or local docs publication.
 
-- [ ] **Step 1: Add the failing documentation-boundary test**
+- [x] **Step 1: Add the failing documentation-boundary test**
 
 The Node script must reject Docusaurus files/scripts/dependencies/lock entries, local production `/docs/` links, and local docs sitemap/robots entries. Add it to the normal architecture quality command.
 
-- [ ] **Step 2: Run the test and verify RED**
+- [x] **Step 2: Run the test and verify RED**
 
 Run: `npm run test:documentation-boundary`
 
 Expected: FAIL and report the current Docusaurus boundary violations.
 
-- [ ] **Step 3: Remove Docusaurus and point UI to external MkDocs**
+- [x] **Step 3: Remove Docusaurus and point UI to external MkDocs**
 
 Delete only public Docusaurus assets/content; keep internal engineering docs. Remove scripts/dependencies, regenerate `package-lock.json`, update build/link/SEO outputs, and change production UI links and their tests to `https://docs.belf.uz/`.
 
-- [ ] **Step 4: Run focused and complete site checks**
+- [x] **Step 4: Run focused and complete site checks**
 
 Run: `npm run test:documentation-boundary`
 
@@ -126,7 +126,7 @@ Run: `npm run test:seo`
 
 Expected: all commands PASS, with no `dist/docs` output.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 Commit boundary test, removals, link updates, and regenerated lockfile together.
 
@@ -139,11 +139,11 @@ Commit boundary test, removals, link updates, and regenerated lockfile together.
 - Consumes: Task 1 and Task 2 commits.
 - Produces: verified branches and draft pull requests with explicit evidence.
 
-- [ ] **Step 1: Audit diffs and stale references**
+- [x] **Step 1: Audit diffs and stale references**
 
 Search both repositories for Docusaurus, production `/docs/`, unsupported fixed provider claims, stale MCP endpoints, and stale token paths. Confirm remaining `/docs/` strings are internal/historical or external vendor URLs.
 
-- [ ] **Step 2: Run fresh verification**
+- [x] **Step 2: Run fresh verification**
 
 Repeat the complete commands from both tasks and inspect clean `git diff --check` results.
 

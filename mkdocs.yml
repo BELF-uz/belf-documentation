@@ -1,0 +1,76 @@
+site_name: BELF · Документация
+site_url: https://docs.belf.uz/
+site_description: BELF, desktop client, развёртывание, REST API и MCP.
+docs_dir: docs
+strict: true
+exclude_docs: |
+  superpowers/
+
+theme:
+  name: material
+  language: ru
+  font: false
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Светлая тема
+
+plugins:
+  - search:
+      lang: [ru, en]
+
+extra_css:
+  - assets/belf.css
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Главная: index.md
+  - Продукт:
+      - Как устроен BELF: product/overview.md
+      - Скачать и установить клиент: desktop/download-and-install.md
+      - Обновление и поддержка: desktop/update-and-support.md
+      - Варианты развёртывания: deployment/options.md
+  - Начало работы:
+      - Быстрый старт: getting-started/index.md
+      - Токены, scopes и роли: getting-started/tokens-and-scopes.md
+      - REST API: getting-started/rest-api.md
+  - MCP:
+      - Remote Streamable HTTP: mcp/remote.md
+      - Локальный stdio: mcp/stdio.md
+  - Руководства:
+      - Пагинация: guides/pagination.md
+      - Идемпотентность и повторы: guides/idempotency-and-retries.md
+  - Справочник REST API:
+      - Контекст интеграции: api/get_integration_context.md
+      - Доступные проекты: api/list_projects.md
+      - Участники проекта: api/list_project_members.md
+      - Задачи проекта: api/list_tasks.md
+      - Создать задачу: api/create_task.md
+      - Изменить задачу: api/update_task.md
+      - Добавить комментарий: api/add_task_comment.md
+  - Справочник ошибок: reference/errors.md
+  - Безопасность: security.md
+  - История изменений: changelog.md
+  - Release notes:
+      - Integrations v1: release-notes/integrations-v1.md

@@ -18,7 +18,7 @@
 - Runtime обращается только к `/api/v1`; production default — `https://cloud.belf.uz/api/v1`.
 - Remote endpoint — `/mcp`, stateless Streamable HTTP JSON mode; legacy HTTP+SSE не реализуется.
 - Local executable — `belf-mcp`, transport stdio; stdout содержит только MCP protocol frames, logs только stderr.
-- Token берётся из remote `Authorization: Bearer ...` или local `BELF_API_TOKEN`; не передаётся в URL/CLI args/logs.
+- Token берётся из remote `Authorization: Bearer $BELF_TOKEN` или local `BELF_API_TOKEN`; не передаётся в URL/CLI args/logs.
 - Upstream base URL не принимается из remote request; production URL обязан быть HTTPS, redirects запрещены.
 - Write tools передают tool `requestId` как REST `Idempotency-Key` и никогда не ретраят write с новым UUID.
 - Exact pinned dependency versions и committed `package-lock.json`; публикация npm/docker registry не входит в план.

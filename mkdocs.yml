@@ -67,3 +67,5 @@ nav:
   - Справочник ошибок: reference/errors.md
   - Безопасность: security.md
   - История изменений: changelog.md
+  - Release notes:
+      - Integrations v1: release-notes/integrations-v1.md

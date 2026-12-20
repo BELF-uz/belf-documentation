@@ -294,7 +294,7 @@ route -> auth/context -> validator -> integration action -> projects/task servic
 - V1 token действует 30 дней; пользователь может отозвать его раньше.
 - Отзыв выставляет `revokedAt`, а не удаляет audit trail.
 - `lastUsedAt` обновляется с ограничением частоты, чтобы не писать в БД на каждый вызов.
-- Authorization допускается только через `Authorization: Bearer ...`; query string и cookie запрещены.
+- Authorization допускается только через `Authorization: Bearer $BELF_TOKEN`; query string и cookie запрещены.
 
 ### 8.2 Набор scopes v1
 

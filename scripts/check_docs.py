@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass
@@ -165,27 +166,36 @@ def check_navigation(root: Path) -> list[Finding]:
     return findings
 
 
-def _published_text_files(root: Path) -> list[Path]:
-    paths: set[Path] = set()
-    for top_level in (root / "README.md", root / "mkdocs.yml"):
-        if top_level.is_file():
-            paths.add(top_level)
-    docs = root / "docs"
-    if docs.is_dir():
-        for path in docs.rglob("*"):
-            if path.is_file() and path.suffix.lower() in {".md", ".json", ".yaml", ".yml", ".txt"}:
-                if not _is_excluded(root, path):
-                    paths.add(path)
-    contracts = root / "contracts"
-    if contracts.is_dir():
-        paths.update(path for path in contracts.rglob("*.json") if path.is_file())
-    return sorted(paths)
+def _repository_files(root: Path) -> list[Path]:
+    result = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+        cwd=root,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if result.returncode == 0:
+        candidates = [root / value.decode("utf-8") for value in result.stdout.split(b"\0") if value]
+    else:
+        candidates = list(root.rglob("*"))
+    ignored_parts = {".git", ".venv", "venv", "env", "site"}
+    return sorted(
+        path
+        for path in candidates
+        if path.is_file() and not any(part in ignored_parts for part in path.relative_to(root).parts)
+    )
 
 
 def check_secrets(root: Path) -> list[Finding]:
     findings: list[Finding] = []
-    for path in _published_text_files(root):
-        text = path.read_text("utf-8")
+    for path in _repository_files(root):
+        data = path.read_bytes()
+        if b"\0" in data:
+            continue
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
         for match in TOKEN_PATTERN.finditer(text):
             findings.append(Finding(_relative(root, path), _line(text, match.start()), "real-shape BELF integration token"))
         for match in AUTHORIZATION_PATTERN.finditer(text):
@@ -236,9 +246,40 @@ def check_contract(root: Path) -> list[Finding]:
     return []
 
 
+def check_release_lock(root: Path) -> list[Finding]:
+    path = root / "docs/release-notes/integrations-v1.md"
+    if not path.is_file():
+        return [Finding(_relative(root, path), 1, "integrations v1 release note is missing")]
+    text = path.read_text("utf-8")
+    front_matter = re.match(r"^---\n(.*?)\n---\n", text, flags=re.DOTALL)
+    if not front_matter:
+        return [Finding(_relative(root, path), 1, "release note must contain YAML release lock")]
+    try:
+        metadata = yaml.safe_load(front_matter.group(1))
+        _, _, lock = load_locked_contract(root)
+    except (OSError, ValueError, yaml.YAMLError) as error:
+        return [Finding(_relative(root, path), 1, f"release lock cannot be parsed: {error}")]
+    if not isinstance(metadata, dict):
+        return [Finding(_relative(root, path), 1, "release lock must be a mapping")]
+    findings: list[Finding] = []
+    expected = {
+        "saasRef": lock["ref"],
+        "apiVersion": lock["apiVersion"],
+        "openapiSha256": lock["openapiSha256"],
+    }
+    for key, value in expected.items():
+        if metadata.get(key) != value:
+            findings.append(Finding(_relative(root, path), 2, f"release {key} differs from contract lock"))
+    mcp_ref = metadata.get("mcpRef")
+    if not isinstance(mcp_ref, str) or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", mcp_ref):
+        findings.append(Finding(_relative(root, path), 2, "release mcpRef must be a full Git object id"))
+    return findings
+
+
 def run_checks(root: Path) -> list[Finding]:
     checks: Iterable[list[Finding]] = (
         check_contract(root),
+        check_release_lock(root),
         check_generated(root),
         check_navigation(root),
         check_links(root),

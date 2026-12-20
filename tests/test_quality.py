@@ -10,6 +10,7 @@ from scripts.check_docs import (
     check_generated,
     check_links,
     check_navigation,
+    check_release_lock,
     check_secrets,
     run_checks,
 )
@@ -58,14 +59,25 @@ class QualityCheckerTests(unittest.TestCase):
             docs = root / "docs"
             docs.mkdir()
             token = "belf_int_v1_" + "A" * 43
+            unsafe_authorization = "Authorization: " + "Bearer copied-production-value"
             (docs / "index.md").write_text(
-                f"# Bad\n\n`{token}`\n\nAuthorization: Bearer copied-production-value\n",
+                f"# Bad\n\n`{token}`\n\n{unsafe_authorization}\n",
                 "utf-8",
             )
 
             messages = "\n".join(str(item) for item in check_secrets(root))
             self.assertIn("integration token", messages)
             self.assertIn("unsafe Authorization", messages)
+
+    def test_secret_scan_covers_non_documentation_text_files(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            workflow = root / ".github/workflows/deploy.yml"
+            workflow.parent.mkdir(parents=True)
+            workflow.write_text("token: " + "belf_int_v1_" + "B" * 43 + "\n", "utf-8")
+
+            messages = "\n".join(str(item) for item in check_secrets(root))
+            self.assertIn(".github/workflows/deploy.yml", messages)
 
     def test_reports_write_example_without_idempotency(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -103,6 +115,38 @@ curl -X POST -H "Idempotency-Key: $BELF_REQUEST_ID" https://cloud.belf.uz/api/v1
 
     def test_repository_passes_the_combined_offline_checker(self) -> None:
         self.assertEqual(run_checks(ROOT), [])
+
+    def test_release_workflows_and_cross_repo_evidence_are_guarded(self) -> None:
+        ci = (ROOT / ".github/workflows/ci.yml").read_text("utf-8")
+        deploy = (ROOT / ".github/workflows/deploy.yml").read_text("utf-8")
+        release = (ROOT / "docs/release-notes/integrations-v1.md").read_text("utf-8")
+
+        order = [
+            "pip install -r requirements.txt",
+            "python -m unittest discover -s tests -v",
+            "python scripts/check_docs.py",
+            "mkdocs build --strict",
+            "git diff --exit-code -- contracts docs/api docs/downloads",
+        ]
+        positions = [ci.index(command) for command in order]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("actions/upload-artifact@v4", ci)
+        self.assertIn("path: site", ci)
+
+        self.assertIn("workflow_dispatch:", deploy)
+        self.assertNotRegex(deploy, r"(?m)^\s*push:")
+        self.assertIn("refs/heads/main", deploy)
+        self.assertIn("environment: production", deploy)
+        self.assertIn("needs: verify", deploy)
+        self.assertIn("node-version: 22.23.5", deploy)
+        self.assertIn("npx --yes wrangler@4.166.0 pages deploy site --project-name=belf-documentation --branch=main", deploy)
+        self.assertIn("secrets.CLOUDFLARE_API_TOKEN", deploy)
+        self.assertIn("secrets.CLOUDFLARE_ACCOUNT_ID", deploy)
+
+        self.assertIn("864e89dbb65fdd115f33d2ab42d5f15ce9f0cf59", release)
+        self.assertIn("d8ef2b416a1f9a6c350a2d6c3f3dd4da474f09224e6f721ded3781d86fe5703e", release)
+        self.assertIn("4b8f5f51e2677a0d0c60460c352a8a27fb00d55e8af681d7486f272e7626fa0a", release)
+        self.assertEqual(check_release_lock(ROOT), [])
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 from scripts.check_docs import (
     check_examples,
     check_generated,
@@ -115,6 +117,13 @@ curl -X POST -H "Idempotency-Key: $BELF_REQUEST_ID" https://cloud.belf.uz/api/v1
 
     def test_repository_passes_the_combined_offline_checker(self) -> None:
         self.assertEqual(run_checks(ROOT), [])
+
+    def test_preview_artifact_quota_cannot_fail_documentation_validation(self) -> None:
+        workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text("utf-8"))
+        steps = workflow["jobs"]["verify"]["steps"]
+        upload = next(step for step in steps if step.get("name") == "Upload rendered site")
+
+        self.assertIs(upload.get("continue-on-error"), True)
 
     def test_release_workflows_and_cross_repo_evidence_are_guarded(self) -> None:
         ci = (ROOT / ".github/workflows/ci.yml").read_text("utf-8")

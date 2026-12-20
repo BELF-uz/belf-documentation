@@ -43,6 +43,7 @@ jobs:
         run: git diff --exit-code -- contracts docs/api docs/downloads
 
       - name: Upload rendered site
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: belf-documentation-site

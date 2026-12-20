@@ -1,6 +1,6 @@
-site_name: BELF · Документация разработчика
+site_name: BELF · Документация
 site_url: https://docs.belf.uz/
-site_description: REST API и MCP для безопасной интеграции с BELF.
+site_description: BELF, desktop client, развёртывание, REST API и MCP.
 docs_dir: docs
 strict: true
 exclude_docs: |
@@ -46,6 +46,11 @@ markdown_extensions:
 
 nav:
   - Главная: index.md
+  - Продукт:
+      - Как устроен BELF: product/overview.md
+      - Скачать и установить клиент: desktop/download-and-install.md
+      - Обновление и поддержка: desktop/update-and-support.md
+      - Варианты развёртывания: deployment/options.md
   - Начало работы:
       - Быстрый старт: getting-started/index.md
       - Токены, scopes и роли: getting-started/tokens-and-scopes.md

@@ -44,3 +44,11 @@ markdown_extensions:
 
 nav:
   - Главная: index.md
+  - Справочник REST API:
+      - Контекст интеграции: api/get_integration_context.md
+      - Доступные проекты: api/list_projects.md
+      - Участники проекта: api/list_project_members.md
+      - Задачи проекта: api/list_tasks.md
+      - Создать задачу: api/create_task.md
+      - Изменить задачу: api/update_task.md
+      - Добавить комментарий: api/add_task_comment.md

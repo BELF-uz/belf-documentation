@@ -1,0 +1,46 @@
+site_name: BELF · Документация разработчика
+site_url: https://docs.belf.uz/
+site_description: REST API и MCP для безопасной интеграции с BELF.
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: ru
+  font: false
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Тёмная тема
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Светлая тема
+
+plugins:
+  - search:
+      lang: [ru, en]
+
+extra_css:
+  - assets/belf.css
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Главная: index.md

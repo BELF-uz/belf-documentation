@@ -3,7 +3,7 @@ title: BELF integrations v1
 saasRef: e3d8b8142a65f19d3ac4bdfa0108c8641df6eb12
 apiVersion: "1.0.0"
 openapiSha256: d8ef2b416a1f9a6c350a2d6c3f3dd4da474f09224e6f721ded3781d86fe5703e
-mcpRef: 1a42af2a0c75fa1b364caac7a261dc02a260401ea37f3071a5e9280a22666389
+mcpRef: 50fb628110b8e4135cb37de534fd8341a002d2e75563f61e9e78f16f6dbd8db7
 ---
 
 # BELF integrations v1
@@ -19,7 +19,7 @@ database-free adapter двух transports.
 | `belf-saas` commit | `e3d8b8142a65f19d3ac4bdfa0108c8641df6eb12` |
 | API version | `1.0.0` |
 | OpenAPI SHA-256 | `d8ef2b416a1f9a6c350a2d6c3f3dd4da474f09224e6f721ded3781d86fe5703e` |
-| `belf-mcp` commit | `1a42af2a0c75fa1b364caac7a261dc02a260401ea37f3071a5e9280a22666389` |
+| `belf-mcp` commit | `50fb628110b8e4135cb37de534fd8341a002d2e75563f61e9e78f16f6dbd8db7` |
 
 Документационный build проверяет первые три значения против
 `contracts/contract.lock.json`; MCP ref обязан быть полным Git object id. Ни

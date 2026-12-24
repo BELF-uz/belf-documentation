@@ -79,6 +79,11 @@
 }
 
 @media (max-width: 40em) {
+  .md-typeset pre > code {
+    white-space: pre-wrap;
+    padding-right: 2rem;
+  }
+
   .md-typeset table:not([class]) {
     width: 100%;
     min-width: 0;

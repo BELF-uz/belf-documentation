@@ -58,11 +58,31 @@ class ProductDocumentationTests(unittest.TestCase):
         )
 
         self.assertIn("https://belf.uz/download/", content)
-        self.assertIn("DRM-Digital-Revolution-Makers/BELF-releases", content)
+        self.assertIn("https://github.com/BELF-uz/BELF-releases", content)
+        self.assertNotIn("DRM-Digital-Revolution-Makers/BELF-releases", content)
+        self.assertIn("BelfProctor-Client-2.0.2.exe", content)
+        self.assertIn("SHA256SUMS.txt", content)
+        self.assertIn("Get-FileHash -Algorithm SHA256 -LiteralPath '.\\BelfProctor-Client-2.0.2.exe'", content)
         self.assertIn("SHA-256", content)
-        self.assertRegex(content, r"Windows[^\n]*(?:полный|полноценн)\w* мониторинг")
+        self.assertRegex(content, r"Windows[^\n]*мониторинга")
         self.assertRegex(content, r"Linux[^\n]*macOS[^\n]*огранич")
         self.assertIn("info@drm.it.com", content)
+
+    def test_preview_limits_are_not_release_promises(self) -> None:
+        for path in ("admin/modules/offline-revocation.md", "admin/modules/buy-enable-install.md",
+                     "developers/modules/publishing.md", "security/commercial-modules.md"):
+            self.assertIn("Предварительное описание", page(path).splitlines()[2], path)
+        offline = page("admin/modules/offline-revocation.md")
+        self.assertIn("24 часа", offline)
+        self.assertIn("72 часа", offline)
+        policy = page("security/commercial-modules.md")
+        self.assertIn("организация → модуль → право", policy)
+        self.assertIn("закрытый канал", policy)
+        self.assertIn("не гарантирует", policy)
+        desktop = page("desktop/employee-monitoring.md")
+        self.assertIn("Windows", desktop)
+        self.assertIn("браузере", desktop)
+        self.assertIn("установленный клиент", desktop)
 
     def test_deployment_options_do_not_promise_a_fixed_cloud_vendor(self) -> None:
         content = page("deployment/options.md")

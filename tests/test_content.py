@@ -13,6 +13,19 @@ from scripts.sync_contract import load_locked_contract
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 GUIDES = (
+    "getting-started/postman.md",
+    "developers/modules/overview.md",
+    "developers/modules/cli.md",
+    "developers/modules/manifest.md",
+    "developers/modules/profiles.md",
+    "developers/modules/contracts.md",
+    "developers/modules/packaging.md",
+    "developers/modules/publishing.md",
+    "admin/modules/buy-enable-install.md",
+    "admin/modules/offline-revocation.md",
+    "admin/modules/troubleshooting.md",
+    "desktop/employee-monitoring.md",
+    "security/commercial-modules.md",
     "getting-started/index.md",
     "getting-started/tokens-and-scopes.md",
     "getting-started/rest-api.md",
@@ -65,6 +78,21 @@ class ContentTests(unittest.TestCase):
             if isinstance(operation, dict) and "operationId" in operation
         ):
             self.assertIn(f"api/{operation_id}.md", configured)
+
+    def test_calendar_walkthrough_pins_source_and_orders_checks(self) -> None:
+        guide = text("developers/modules/cli.md")
+        commands = re.findall(r"```bash\n(.*?)\n```", guide, re.DOTALL)[0].splitlines()
+        self.assertIn("git clone https://github.com/BELF-uz/belf-sdk.git", commands)
+        self.assertIn("git checkout --detach f2ca4eab229297a1220e553473d98120a596a20647d45a65ced511ec41b60627", commands)
+        ordered = ["cargo build --locked -p belf-cli", "cd calendar", "belf module generate",
+                   "belf module validate", "belf module check", "belf module test",
+                   "belf module package --output dist"]
+        indexes = [commands.index(command) for command in ordered]
+        self.assertEqual(indexes, sorted(indexes))
+        self.assertNotRegex(guide, r"(?m)^belf module (?:publish|build|dev)\b")
+        manifest = text("developers/modules/manifest.md")
+        self.assertIn("неизменяем", manifest)
+        self.assertIn("тариф", manifest)
 
     def test_scope_and_role_matrices_are_complete_and_safe(self) -> None:
         guide = text("getting-started/tokens-and-scopes.md")

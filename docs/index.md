@@ -10,6 +10,12 @@
 - [Обновление и поддержка](desktop/update-and-support.md)
 - [Облачное и локальное развёртывание](deployment/options.md)
 
+## Модули
+
+- [Разработчикам](developers/modules/cli.md) — создайте и упакуйте Calendar локально.
+- [Администраторам](admin/modules/buy-enable-install.md) — проверьте условия подключения и права сотрудников.
+- [Диагностика](admin/modules/troubleshooting.md) — определите, почему модуль недоступен.
+
 ## Интеграции
 
 Справочник описывает контракт OpenAPI 1.0.0. Доступность API и MCP зависит

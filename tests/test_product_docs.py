@@ -67,6 +67,22 @@ class ProductDocumentationTests(unittest.TestCase):
         self.assertRegex(content, r"Linux[^\n]*macOS[^\n]*огранич")
         self.assertIn("info@drm.it.com", content)
 
+    def test_preview_limits_are_not_release_promises(self) -> None:
+        for path in ("admin/modules/offline-revocation.md", "admin/modules/buy-enable-install.md",
+                     "developers/modules/publishing.md", "security/commercial-modules.md"):
+            self.assertIn("Предварительное описание", page(path).splitlines()[2], path)
+        offline = page("admin/modules/offline-revocation.md")
+        self.assertIn("24 часа", offline)
+        self.assertIn("72 часа", offline)
+        policy = page("security/commercial-modules.md")
+        self.assertIn("организация → модуль → право", policy)
+        self.assertIn("закрытый канал", policy)
+        self.assertIn("не гарантирует", policy)
+        desktop = page("desktop/employee-monitoring.md")
+        self.assertIn("Windows", desktop)
+        self.assertIn("браузере", desktop)
+        self.assertIn("установленный клиент", desktop)
+
     def test_deployment_options_do_not_promise_a_fixed_cloud_vendor(self) -> None:
         content = page("deployment/options.md")
         normalized = " ".join(content.split())

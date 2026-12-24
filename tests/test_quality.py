@@ -46,6 +46,7 @@ class QualityCheckerTests(unittest.TestCase):
     def test_previous_public_routes_resolve_to_current_pages(self) -> None:
         rules = [line.split() for line in (ROOT / "docs/_redirects").read_text().splitlines() if line.strip()]
         redirects = {source: (target, status) for source, target, status in rules}
+        self.assertEqual(len(redirects), len(rules), "duplicate redirect source")
         for old, new in {
             "access": "getting-started/tokens-and-scopes",
             "codex": "mcp/remote",

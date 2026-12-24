@@ -62,6 +62,7 @@ class ProductDocumentationTests(unittest.TestCase):
         self.assertNotIn("DRM-Digital-Revolution-Makers/BELF-releases", content)
         self.assertIn("BelfProctor-Client-2.0.2.exe", content)
         self.assertIn("SHA256SUMS.txt", content)
+        self.assertIn("Get-FileHash -Algorithm SHA256 -LiteralPath '.\\BelfProctor-Client-2.0.2.exe'", content)
         self.assertIn("SHA-256", content)
         self.assertRegex(content, r"Windows[^\n]*мониторинга")
         self.assertRegex(content, r"Linux[^\n]*macOS[^\n]*огранич")

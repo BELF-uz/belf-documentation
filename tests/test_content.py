@@ -82,15 +82,29 @@ class ContentTests(unittest.TestCase):
     def test_calendar_walkthrough_pins_source_and_orders_checks(self) -> None:
         guide = text("developers/modules/cli.md")
         commands = re.findall(r"```bash\n(.*?)\n```", guide, re.DOTALL)[0].splitlines()
-        self.assertIn("git clone https://github.com/BELF-uz/belf-sdk.git", commands)
-        self.assertIn("git checkout --detach f2ca4eab229297a1220e553473d98120a596a20647d45a65ced511ec41b60627", commands)
-        ordered = ["cargo build --locked -p belf-cli", "cd calendar", "belf module generate",
-                   "belf module validate", "belf module check", "belf module test",
-                   "belf module package --output dist"]
+        revision = "f2ca4eab229297a1220e553473d98120a596a20647d45a65ced511ec41b60627"
+        ordered = [
+            "git clone https://github.com/BELF-uz/belf-sdk.git",
+            "cd belf-sdk",
+            f"git checkout --detach {revision}",
+            "cargo build --locked -p belf-cli",
+            'export PATH="$PWD/target/debug:$PATH"',
+            "cd ..",
+            "belf doctor",
+            "belf module new calendar --preset fullstack",
+            "cd calendar",
+            "belf module generate",
+            "belf module validate",
+            "belf module check",
+            "belf module test",
+            "belf module package --output dist",
+        ]
         indexes = [commands.index(command) for command in ordered]
         self.assertEqual(indexes, sorted(indexes))
         self.assertNotRegex(guide, r"(?m)^belf module (?:publish|build|dev)\b")
         manifest = text("developers/modules/manifest.md")
+        for page, target in [(guide, "docs/cli.md"), (manifest, "schemas/belf.module-v1.schema.json")]:
+            self.assertIn(f"https://github.com/BELF-uz/belf-sdk/blob/{revision}/{target}", page)
         self.assertIn("неизменяем", manifest)
         self.assertIn("тариф", manifest)
 

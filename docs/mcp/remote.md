@@ -1,6 +1,9 @@
 # Remote MCP
 
-Публичный endpoint: `https://mcp.belf.uz/mcp`. Он использует stateless
+Уточните у администратора, включён ли MCP для вашей организации.
+Для локального подключения см. [инструкцию по stdio](stdio.md).
+
+Адрес облачного сервера `https://mcp.belf.uz/mcp`. Он использует stateless
 Streamable HTTP в JSON response mode; legacy SSE endpoint отсутствует.
 
 Сохраните токен в защищённом secret storage MCP host и настройте Bearer header,

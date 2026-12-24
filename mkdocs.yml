@@ -55,6 +55,7 @@ nav:
       - Быстрый старт: getting-started/index.md
       - Токены, scopes и роли: getting-started/tokens-and-scopes.md
       - REST API: getting-started/rest-api.md
+      - Postman: getting-started/postman.md
   - MCP:
       - Remote Streamable HTTP: mcp/remote.md
       - Локальный stdio: mcp/stdio.md

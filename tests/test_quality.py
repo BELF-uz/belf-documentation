@@ -43,6 +43,19 @@ class QualityCheckerTests(unittest.TestCase):
             self.assertIn("missing-heading", messages)
             self.assertIn("orphan.md", messages)
 
+    def test_previous_public_routes_resolve_to_current_pages(self) -> None:
+        rules = [line.split() for line in (ROOT / "docs/_redirects").read_text().splitlines() if line.strip()]
+        redirects = {source: (target, status) for source, target, status in rules}
+        for old, new in {
+            "access": "getting-started/tokens-and-scopes",
+            "codex": "mcp/remote",
+            "errors": "reference/errors",
+            "postman": "getting-started/postman",
+        }.items():
+            for source in (f"/{old}", f"/{old}/"):
+                self.assertEqual(redirects[source], (f"/{new}/", "301"))
+            self.assertTrue((ROOT / "docs" / f"{new}.md").is_file())
+
     def test_reports_generated_drift(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

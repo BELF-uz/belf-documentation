@@ -58,9 +58,12 @@ class ProductDocumentationTests(unittest.TestCase):
         )
 
         self.assertIn("https://belf.uz/download/", content)
-        self.assertIn("DRM-Digital-Revolution-Makers/BELF-releases", content)
+        self.assertIn("https://github.com/BELF-uz/BELF-releases", content)
+        self.assertNotIn("DRM-Digital-Revolution-Makers/BELF-releases", content)
+        self.assertIn("BelfProctor-Client-2.0.2.exe", content)
+        self.assertIn("SHA256SUMS.txt", content)
         self.assertIn("SHA-256", content)
-        self.assertRegex(content, r"Windows[^\n]*(?:полный|полноценн)\w* мониторинг")
+        self.assertRegex(content, r"Windows[^\n]*мониторинга")
         self.assertRegex(content, r"Linux[^\n]*macOS[^\n]*огранич")
         self.assertIn("info@drm.it.com", content)
 

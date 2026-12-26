@@ -82,7 +82,7 @@ class ContentTests(unittest.TestCase):
     def test_calendar_walkthrough_pins_source_and_orders_checks(self) -> None:
         guide = text("developers/modules/cli.md")
         commands = re.findall(r"```bash\n(.*?)\n```", guide, re.DOTALL)[0].splitlines()
-        revision = "f2ca4eab229297a1220e553473d98120a596a20647d45a65ced511ec41b60627"
+        revision = "98c265704abe8b3056e3d43e5082c88831efd7311c02fad339cd919c191a4765"
         ordered = [
             "git clone https://github.com/BELF-uz/belf-sdk.git",
             "cd belf-sdk",

@@ -15,7 +15,7 @@
 ```bash
 git clone https://github.com/BELF-uz/belf-sdk.git
 cd belf-sdk
-git checkout --detach f2ca4eab229297a1220e553473d98120a596a20647d45a65ced511ec41b60627
+git checkout --detach 98c265704abe8b3056e3d43e5082c88831efd7311c02fad339cd919c191a4765
 cargo build --locked -p belf-cli
 export PATH="$PWD/target/debug:$PATH"
 cd ..
@@ -34,7 +34,7 @@ belf module package --output dist
 1. `new` создаёт каталог `calendar` с [манифестом](manifest.md), кодом и тестами.
 2. `generate` обновляет файлы в `contracts/generated/`. После изменения исходного контракта повторите этот шаг.
 3. `validate` проверяет структуру, а `check` дополнительно проверяет тесты, документацию и сгенерированные файлы. Обе команды должны сообщить о нуле ошибок.
-4. `test` запускает команды из манифеста. В примере проверяются ответ процесса и обращение интерфейса к приложению. Запускайте тесты только для проверенного исходного кода.
+4. `test` запускает команды из манифеста. В примере проверяются ответы обработчика `runtime/index.js` на сообщения протокола и обращение интерфейса к приложению. Запускайте тесты только для проверенного исходного кода.
 5. В `dist/` появится [пакет](packaging.md) `calendar-0.1.0.belf.zip`.
 
 ## Следующий шаг
@@ -44,5 +44,5 @@ belf module package --output dist
 и повторите шаги начиная с `generate`. Если каталог уже существует, продолжайте
 в нём без повторного запуска `new`.
 
-[Справочник CLI этой версии](https://github.com/BELF-uz/belf-sdk/blob/f2ca4eab229297a1220e553473d98120a596a20647d45a65ced511ec41b60627/docs/cli.md)
+[Справочник CLI этой версии](https://github.com/BELF-uz/belf-sdk/blob/98c265704abe8b3056e3d43e5082c88831efd7311c02fad339cd919c191a4765/docs/cli.md)
 содержит полный список команд и параметров.

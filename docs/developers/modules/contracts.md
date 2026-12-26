@@ -2,7 +2,7 @@
 
 Опишите запросы, ответы и события в `contracts/module.contract.json`.
 Команда `belf module generate` строит из него представления для TypeScript,
-C#, Rust и Go. Ручные правки в `contracts/generated/` исчезнут при следующем запуске.
+C#, Rust, Go, Python, Java и Kotlin. Ручные правки в `contracts/generated/` исчезнут при следующем запуске.
 
 ## Получить событие другого модуля
 

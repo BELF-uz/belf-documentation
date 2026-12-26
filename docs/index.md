@@ -1,35 +1,33 @@
 # Документация BELF
 
-Здесь собраны устройство продукта, установка desktop client, варианты
-развёртывания, стабильный REST API v1, MCP-подключение и проверяемые примеры для
-сторонних разработчиков.
+В браузере можно работать с задачами, сотрудниками и проектами. Для сбора
+данных на компьютере может понадобиться отдельное приложение.
 
-Документация строится из зафиксированного OpenAPI-контракта BELF `1.0.0`.
-BELF core работает в браузере без desktop client. Установленный клиент может
-понадобиться только отдельному модулю `employee-monitoring`.
+## Работа в организации
 
-## Начните здесь
+- [Как устроен BELF](product/overview.md)
+- [Установка приложения](desktop/download-and-install.md)
+- [Обновление и поддержка](desktop/update-and-support.md)
+- [Облачное и локальное развёртывание](deployment/options.md)
 
-- [Как устроен BELF](product/overview.md) — что работает в браузере и когда
-  отдельному модулю нужен установленный клиент.
-- [Скачать и установить клиент](desktop/download-and-install.md) — официальный
-  источник, проверка пакета и границы поддержки платформ.
-- [Варианты развёртывания](deployment/options.md) — managed cloud и self-hosted
-  без неподтверждённых обещаний о провайдере или регионе.
-- [Быстрый старт](getting-started/index.md) — создать собственный token, вызвать
-  `/me`, прочитать проект и безопасно выполнить одну запись.
-- [Токены, scopes и роли](getting-started/tokens-and-scopes.md) — точная модель
-  авторизации.
-- [REST API](getting-started/rest-api.md) — copy-paste-safe curl examples.
-- [Remote MCP](mcp/remote.md) и [stdio MCP](mcp/stdio.md) — один tool layer с
-  разными transports.
+## Модули
 
-## Контракт и коллекция
+- [Разработчикам](developers/modules/cli.md) — создайте и упакуйте Calendar локально.
+- [Администраторам](admin/modules/buy-enable-install.md) — проверьте условия подключения и права сотрудников.
+- [Диагностика](admin/modules/troubleshooting.md) — определите, почему модуль недоступен.
 
-- [OpenAPI 1.0.0](downloads/integrations-v1.openapi.json)
-- [Postman collection](downloads/belf-integrations-v1.postman_collection.json)
+## Интеграции
+
+Справочник описывает контракт OpenAPI 1.0.0. Доступность API и MCP зависит
+от версии сервера и настроек организации. Если в личных настройках нет вкладки
+«Интеграции», уточните доступность функции у администратора.
+
+- [Быстрый старт](getting-started/index.md) и [права токенов](getting-started/tokens-and-scopes.md)
+- [Примеры REST API](getting-started/rest-api.md) и [работа в Postman](getting-started/postman.md)
+- [Удалённый MCP](mcp/remote.md) и [локальный MCP](mcp/stdio.md)
 - [Справочник ошибок](reference/errors.md)
 
-Контракт, generated reference и downloads проверяются offline при каждом
-изменении. Ручная документация не добавляет endpoints, fields или error codes,
-которых нет в OpenAPI.
+## Скачать
+
+- [Спецификация OpenAPI](downloads/integrations-v1.openapi.json)
+- [Коллекция Postman](downloads/belf-integrations-v1.postman_collection.json)

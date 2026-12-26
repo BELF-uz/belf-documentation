@@ -51,10 +51,25 @@ nav:
       - Скачать и установить клиент: desktop/download-and-install.md
       - Обновление и поддержка: desktop/update-and-support.md
       - Варианты развёртывания: deployment/options.md
+      - Мониторинг сотрудников: desktop/employee-monitoring.md
+  - Разработка модулей:
+      - Как устроен модуль: developers/modules/overview.md
+      - Первый модуль и CLI: developers/modules/cli.md
+      - Манифест: developers/modules/manifest.md
+      - Среда выполнения: developers/modules/profiles.md
+      - Контракты и события: developers/modules/contracts.md
+      - Сборка пакета: developers/modules/packaging.md
+      - Подготовка к публикации: developers/modules/publishing.md
+  - Администрирование модулей:
+      - Подключение: admin/modules/buy-enable-install.md
+      - Работа без сети: admin/modules/offline-revocation.md
+      - Диагностика: admin/modules/troubleshooting.md
+      - Доступ и защита пакетов: security/commercial-modules.md
   - Начало работы:
       - Быстрый старт: getting-started/index.md
       - Токены, scopes и роли: getting-started/tokens-and-scopes.md
       - REST API: getting-started/rest-api.md
+      - Postman: getting-started/postman.md
   - MCP:
       - Remote Streamable HTTP: mcp/remote.md
       - Локальный stdio: mcp/stdio.md

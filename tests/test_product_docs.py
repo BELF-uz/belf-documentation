@@ -61,6 +61,8 @@ class ProductDocumentationTests(unittest.TestCase):
         self.assertIn("https://github.com/BELF-uz/BELF-releases", content)
         self.assertNotIn("DRM-Digital-Revolution-Makers/BELF-releases", content)
         self.assertIn("BelfProctor-Client-2.0.2.exe", content)
+        self.assertIn("`BELF_Client_<версия>_win-x64_Setup.exe`", content)
+        self.assertIn("`BelfProctor-Client-<версия>.exe`", content)
         self.assertIn("SHA256SUMS.txt", content)
         self.assertIn("Get-FileHash -Algorithm SHA256 -LiteralPath '.\\BelfProctor-Client-2.0.2.exe'", content)
         self.assertIn("SHA-256", content)

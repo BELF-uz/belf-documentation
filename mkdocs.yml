@@ -1,0 +1,119 @@
+site_name: Документация BELF
+site_description: Инструкции по установке, эксплуатации и интеграции BELF
+site_url: https://docs.belf.uz/
+repo_name: BELF-uz/belf-documentation
+repo_url: https://github.com/BELF-uz/belf-documentation
+edit_uri: edit/main/docs/
+copyright: © 2026 BELF
+
+docs_dir: docs
+site_dir: site
+strict: true
+
+exclude_docs: |
+  internal/
+  superpowers/
+
+nav:
+  - Главная: index.md
+  - Облачная версия: cloud-saas.md
+  - Установка:
+      - Загрузка BELF: installation/download.md
+      - Установка клиента: installation/install.md
+      - Обновление: installation/update.md
+  - Помощь:
+      - Лицензия и модули: help/license.md
+      - Первичная диагностика: help/troubleshooting.md
+      - Обращение в поддержку: help/support.md
+  - Для разработчиков:
+      - Архитектура BELF: architecture.md
+
+theme:
+  name: material
+  language: ru
+  logo: assets/brand/belf-wordmark-dark.svg
+  favicon: assets/brand/belf-symbol.svg
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Включить тёмную тему
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Включить светлую тему
+
+plugins:
+  - search:
+      lang: ru
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - assets/stylesheets/belf.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/BELF-uz
+      name: BELF на GitHub
+    - icon: fontawesome/solid/globe
+      link: https://belf.uz/
+      name: Сайт BELF
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: info
+  links:
+    not_found: warn
+    absolute_links: relative_to_docs
+    unrecognized_links: warn
+    anchors: warn
+

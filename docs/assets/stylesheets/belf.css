@@ -170,6 +170,7 @@ input {
 }
 
 .md-content__inner {
+  width: calc(100% - 1.6rem);
   max-width: 48rem;
   margin-inline: auto;
   padding-top: 1.6rem;
@@ -227,6 +228,30 @@ input {
 
 .md-typeset pre > code {
   border: 0;
+}
+
+.md-typeset .verb {
+  padding: 0.2rem 0.42rem;
+  border-radius: var(--belf-radius-control);
+  color: var(--belf-brand-ink);
+  background-color: var(--belf-brand-soft);
+  font-family: var(--md-code-font);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.md-typeset .verb.post {
+  color: var(--belf-info);
+  background-color: var(--belf-info-soft);
+}
+
+.md-typeset .verb.patch {
+  color: var(--belf-warning);
+  background-color: var(--belf-warning-soft);
+}
+
+.md-typeset .endpoint {
+  overflow-wrap: anywhere;
 }
 
 .md-typeset table:not([class]) {
@@ -411,8 +436,13 @@ input {
     padding-top: 1rem;
   }
 
+  .md-typeset pre > code {
+    margin-right: 1.4rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
   .belf-hero {
-    margin-inline: -0.2rem;
     padding: 1.2rem;
   }
 

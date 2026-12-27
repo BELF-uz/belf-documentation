@@ -1,0 +1,449 @@
+{
+  "auth": {
+    "bearer": [
+      {
+        "key": "token",
+        "type": "string",
+        "value": "{{token}}"
+      }
+    ],
+    "type": "bearer"
+  },
+  "info": {
+    "_postman_id": "25ddc879-909e-4ca7-9a4c-08678bc850f4",
+    "description": "Generated from the locked BELF integrations OpenAPI contract.",
+    "name": "BELF Integrations API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [200, 400, 401, 403, 404, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "get_integration_context",
+      "request": {
+        "description": "Return the actor, organization, scopes and expiration for the current integration token.",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "me"
+          ],
+          "raw": "{{baseUrl}}/me"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [200, 400, 401, 403, 404, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "list_projects",
+      "request": {
+        "description": "List projects in which the current actor is an active member.",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "projects"
+          ],
+          "query": [
+            {
+              "disabled": true,
+              "key": "cursor",
+              "value": ""
+            },
+            {
+              "disabled": true,
+              "key": "limit",
+              "value": "50"
+            }
+          ],
+          "raw": "{{baseUrl}}/projects"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [200, 400, 401, 403, 404, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "list_project_members",
+      "request": {
+        "description": "List active members of a project visible to the current actor.",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "projects",
+            "{{projectId}}",
+            "members"
+          ],
+          "query": [
+            {
+              "disabled": true,
+              "key": "cursor",
+              "value": ""
+            },
+            {
+              "disabled": true,
+              "key": "limit",
+              "value": "50"
+            }
+          ],
+          "raw": "{{baseUrl}}/projects/{{projectId}}/members"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [200, 400, 401, 403, 404, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "list_tasks",
+      "request": {
+        "description": "List tasks, optionally filtering by title substring or an exact task key.",
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "projects",
+            "{{projectId}}",
+            "tasks"
+          ],
+          "query": [
+            {
+              "disabled": true,
+              "key": "q",
+              "value": ""
+            },
+            {
+              "disabled": true,
+              "key": "cursor",
+              "value": ""
+            },
+            {
+              "disabled": true,
+              "key": "limit",
+              "value": "50"
+            }
+          ],
+          "raw": "{{baseUrl}}/projects/{{projectId}}/tasks"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const variableName = \"createTaskIdempotencyKey\";",
+              "const key = pm.collectionVariables.get(variableName);",
+              "if (!key) {",
+              "  pm.collectionVariables.set(variableName, pm.variables.replaceIn(\"{{$guid}}\"));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [201, 400, 401, 403, 404, 409, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});",
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set(\"taskId\", body.id);",
+              "  pm.collectionVariables.set(\"taskVersion\", String(body.version));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "create_task",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"assigneeId\": \"{{assigneeId}}\",\n  \"description\": null,\n  \"dueAt\": \"2026-12-31T12:00:00Z\",\n  \"priority\": \"LOW\",\n  \"title\": \"Подготовить релиз\"\n}"
+        },
+        "description": "Create one task in a visible project. Priority defaults to MEDIUM.",
+        "header": [
+          {
+            "key": "Idempotency-Key",
+            "type": "text",
+            "value": "{{createTaskIdempotencyKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "projects",
+            "{{projectId}}",
+            "tasks"
+          ],
+          "raw": "{{baseUrl}}/projects/{{projectId}}/tasks"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const variableName = \"updateTaskIdempotencyKey\";",
+              "const key = pm.collectionVariables.get(variableName);",
+              "if (!key) {",
+              "  pm.collectionVariables.set(variableName, pm.variables.replaceIn(\"{{$guid}}\"));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [200, 400, 401, 403, 404, 409, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});",
+              "if (pm.response.code >= 200 && pm.response.code < 300) {",
+              "  const body = pm.response.json();",
+              "  pm.collectionVariables.set(\"taskVersion\", String(body.version));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "update_task",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"version\": {{taskVersion}},\n  \"status\": \"IN_PROGRESS\"\n}"
+        },
+        "description": "Apply specified fields when the supplied task version is current.",
+        "header": [
+          {
+            "key": "Idempotency-Key",
+            "type": "text",
+            "value": "{{updateTaskIdempotencyKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tasks",
+            "{{taskId}}"
+          ],
+          "raw": "{{baseUrl}}/tasks/{{taskId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const variableName = \"addTaskCommentIdempotencyKey\";",
+              "const key = pm.collectionVariables.get(variableName);",
+              "if (!key) {",
+              "  pm.collectionVariables.set(variableName, pm.variables.replaceIn(\"{{$guid}}\"));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const documentedStatuses = [201, 400, 401, 403, 404, 409, 429, 500, 503];",
+              "pm.test(\"HTTP status is documented\", () => {",
+              "  pm.expect(documentedStatuses).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "add_task_comment",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\n  \"body\": \"Готово к проверке\"\n}"
+        },
+        "description": "Add a comment to a visible task as the current actor.",
+        "header": [
+          {
+            "key": "Idempotency-Key",
+            "type": "text",
+            "value": "{{addTaskCommentIdempotencyKey}}"
+          },
+          {
+            "key": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tasks",
+            "{{taskId}}",
+            "comments"
+          ],
+          "raw": "{{baseUrl}}/tasks/{{taskId}}/comments"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "type": "string",
+      "value": "https://cloud.belf.uz/api/v1"
+    },
+    {
+      "key": "token",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "type": "string",
+      "value": "project_demo"
+    },
+    {
+      "key": "taskId",
+      "type": "string",
+      "value": "task_demo"
+    },
+    {
+      "key": "assigneeId",
+      "type": "string",
+      "value": "actor_demo"
+    },
+    {
+      "key": "taskVersion",
+      "type": "string",
+      "value": "1"
+    },
+    {
+      "key": "createTaskIdempotencyKey",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "updateTaskIdempotencyKey",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "key": "addTaskCommentIdempotencyKey",
+      "type": "string",
+      "value": ""
+    }
+  ]
+}

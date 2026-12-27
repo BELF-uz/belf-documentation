@@ -1,5 +1,5 @@
 site_name: Документация BELF
-site_description: Инструкции по установке, эксплуатации и интеграции BELF
+site_description: Руководства по BELF, разработке модулей с SDK и интеграциям через REST API и MCP
 site_url: https://docs.belf.uz/
 repo_name: BELF-uz/belf-documentation
 repo_url: https://github.com/BELF-uz/belf-documentation
@@ -16,17 +16,50 @@ exclude_docs: |
 
 nav:
   - Главная: index.md
-  - Облачная версия: cloud-saas.md
-  - Установка:
-      - Загрузка BELF: installation/download.md
-      - Установка клиента: installation/install.md
-      - Обновление: installation/update.md
-  - Помощь:
-      - Лицензия и модули: help/license.md
-      - Первичная диагностика: help/troubleshooting.md
-      - Обращение в поддержку: help/support.md
-  - Для разработчиков:
-      - Архитектура BELF: architecture.md
+  - Продукт:
+      - Как устроен BELF: product/overview.md
+      - Скачать и установить клиент: desktop/download-and-install.md
+      - Обновление и поддержка: desktop/update-and-support.md
+      - Варианты развёртывания: deployment/options.md
+      - Мониторинг сотрудников: desktop/employee-monitoring.md
+  - Разработка модулей:
+      - Как устроен модуль: developers/modules/overview.md
+      - Первый модуль и CLI: developers/modules/cli.md
+      - Манифест: developers/modules/manifest.md
+      - Среда выполнения: developers/modules/profiles.md
+      - Контракты и события: developers/modules/contracts.md
+      - Реестр и подключение: developers/modules/host-integration.md
+      - Сборка пакета: developers/modules/packaging.md
+      - Подготовка к публикации: developers/modules/publishing.md
+  - Администрирование модулей:
+      - Подключение: admin/modules/buy-enable-install.md
+      - Работа без сети: admin/modules/offline-revocation.md
+      - Диагностика: admin/modules/troubleshooting.md
+      - Доступ и защита пакетов: security/commercial-modules.md
+  - Интеграции:
+      - Начало работы:
+          - Быстрый старт: getting-started/index.md
+          - Токены, scopes и роли: getting-started/tokens-and-scopes.md
+          - REST API: getting-started/rest-api.md
+          - Postman: getting-started/postman.md
+      - MCP:
+          - Remote Streamable HTTP: mcp/remote.md
+          - Локальный stdio: mcp/stdio.md
+      - Руководства:
+          - Пагинация: guides/pagination.md
+          - Идемпотентность и повторы: guides/idempotency-and-retries.md
+      - Справочник REST API:
+          - Контекст интеграции: api/get_integration_context.md
+          - Доступные проекты: api/list_projects.md
+          - Участники проекта: api/list_project_members.md
+          - Задачи проекта: api/list_tasks.md
+          - Создать задачу: api/create_task.md
+          - Изменить задачу: api/update_task.md
+          - Добавить комментарий: api/add_task_comment.md
+      - Справочник ошибок: reference/errors.md
+      - Безопасность: security.md
+      - История изменений: changelog.md
+      - Выпуск Integrations v1: release-notes/integrations-v1.md
 
 theme:
   name: material
@@ -68,7 +101,7 @@ theme:
 
 plugins:
   - search:
-      lang: ru
+      lang: [ru, en]
 
 markdown_extensions:
   - abbr
@@ -81,9 +114,6 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -116,4 +146,3 @@ validation:
     absolute_links: relative_to_docs
     unrecognized_links: warn
     anchors: warn
-

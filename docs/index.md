@@ -1,6 +1,6 @@
 ---
-title: Техническая документация BELF
-description: Инструкции по установке, эксплуатации и диагностике BELF
+title: Руководства и SDK
+description: Разработка модулей с BELF SDK, интеграции через REST API и MCP, установка и администрирование BELF
 hide:
   - toc
 ---
@@ -8,59 +8,68 @@ hide:
 <div class="belf-hero" markdown>
 <div class="belf-hero__brand" aria-hidden="true">BELF<span>.</span></div>
 
-# Техническая документация
+# Документация BELF
 
 <p class="belf-hero__lead">
-Инструкции по загрузке, установке, обновлению и первичной диагностике BELF —
-собранные в одном месте и готовые к практическому использованию.
+Соберите модуль с BELF SDK, подключите внешнее приложение через REST API
+или MCP, настройте BELF для своей организации.
 </p>
 
 <div class="belf-hero__actions" markdown>
-[Скачать BELF](installation/download.md){ .md-button .md-button--primary }
-[Открыть диагностику](help/troubleshooting.md){ .md-button }
+[Создать модуль](developers/modules/cli.md){ .md-button .md-button--primary }
+[Установить клиент](desktop/download-and-install.md){ .md-button }
 </div>
 </div>
 
-## Начните с нужного раздела
+## Руководства
 
 <div class="belf-paths" markdown>
 <div class="belf-path" markdown>
-### Установка
+### Разработка модулей
 
-Скачайте официальный клиент и подготовьте рабочее место.
+Создайте Calendar, проверьте контракт и соберите пакет `.belf.zip`.
 
-[К инструкции](installation/download.md)
+[Устройство модуля](developers/modules/overview.md)
 </div>
 <div class="belf-path" markdown>
-### Облачная версия
+### Администрирование
 
-Узнайте, где размещаются данные и как разделены зоны ответственности.
+Подключите модуль к организации и проверьте права сотрудников.
 
-[О Cloud SaaS](cloud-saas.md)
+[Подключение и установка](admin/modules/buy-enable-install.md)
 </div>
 <div class="belf-path" markdown>
-### Помощь
+### Интеграции
 
-Проведите первичную диагностику или подготовьте обращение в поддержку.
+Получите токен и выполните первый запрос к проектам или задачам.
 
-[Получить помощь](help/troubleshooting.md)
+[Начать работу с API](getting-started/index.md)
 </div>
 </div>
 
-!!! info "Документация развивается"
+## Работа в организации
 
-    Раздел содержит безопасную базовую схему. Команды и параметры, зависящие от
-    конкретной инфраструктуры клиента, добавляются только после проверки
-    командой BELF.
+В браузере можно работать с задачами, сотрудниками и проектами. Для функций,
+которые используют данные с компьютера, модулю может понадобиться отдельное
+приложение.
 
-## Быстрый старт
+- [Как устроен BELF](product/overview.md)
+- [Обновление и поддержка](desktop/update-and-support.md)
+- [Облачное и локальное развёртывание](deployment/options.md)
+- [Диагностика недоступного модуля](admin/modules/troubleshooting.md)
 
-1. Откройте [центр загрузки](https://belf.uz/download/).
-2. Скачайте официальный установщик Windows.
-3. Запустите установщик от имени пользователя с необходимыми правами.
-4. Введите лицензионный ключ в приложении.
-5. Выберите модули, доступные вашей организации.
+## Интеграции
 
-Если установка не продолжается, перейдите к
-[диагностике](./help/troubleshooting.md) или обратитесь в
-[поддержку](./help/support.md).
+Справочник описывает контракт OpenAPI 1.0.0. Доступность API и MCP зависит
+от версии сервера и настроек организации. Если в личных настройках нет вкладки
+«Интеграции», уточните доступность функции у администратора.
+
+- [Права токенов](getting-started/tokens-and-scopes.md)
+- [Примеры REST API](getting-started/rest-api.md) и [работа в Postman](getting-started/postman.md)
+- [Удалённый MCP](mcp/remote.md) и [локальный MCP](mcp/stdio.md)
+- [Справочник ошибок](reference/errors.md)
+
+## Файлы для интеграции
+
+- [Спецификация OpenAPI](downloads/integrations-v1.openapi.json)
+- [Коллекция Postman](downloads/belf-integrations-v1.postman_collection.json)

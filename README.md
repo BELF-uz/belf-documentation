@@ -1,7 +1,9 @@
 # Документация BELF
 
-Публичная документация BELF собирается с помощью MkDocs и Material for MkDocs.
-Визуальная тема использует фирменные цвета, Inter Variable и SVG-логотипы BELF.
+Руководства по BELF, разработке модулей с SDK, администрированию и интеграциям
+через REST API и MCP. Сайт собирается с помощью Material for MkDocs.
+Публичные страницы находятся в `docs/`. Исходные материалы переноса и
+рабочие планы хранятся в `docs/internal/` и `docs/superpowers/`.
 
 ## Локальный запуск
 
@@ -11,16 +13,34 @@ python3 -m venv .venv
 ./.venv/bin/mkdocs serve
 ```
 
-Сайт будет доступен по адресу <http://127.0.0.1:8000/>. Сервер автоматически
-пересобирает страницы после изменения Markdown или CSS.
+Откройте <http://127.0.0.1:8000/>. Изменения Markdown и CSS подхватываются
+автоматически.
 
-## Проверка сборки
+## Проверка перед изменением сайта
 
 ```bash
+./.venv/bin/python -m unittest discover -s tests -v
+./.venv/bin/python scripts/check_docs.py
 ./.venv/bin/mkdocs build --strict
 ```
 
-Готовый статический сайт создаётся в `site/`. Публичные страницы находятся в
-`docs/`; рабочие планы в `docs/internal/` и `docs/superpowers/` намеренно
-исключены из сайта через `exclude_docs`.
+Проверки работают локально с закреплённой копией OpenAPI. Они сверяют схему,
+сгенерированные файлы, навигацию, ссылки и примеры. Готовый сайт появится
+в `site/`.
 
+## Обновление контракта API
+
+При обновлении Integrations API возьмите опубликованный контракт из нужной
+ревизии `belf-saas`. Передайте путь к локальной копии репозитория и полный
+хеш коммита. В примере указан коммит, на котором закреплён текущий контракт.
+
+```bash
+./.venv/bin/python scripts/sync_contract.py \
+  --source-dir /absolute/path/to/belf-saas \
+  --ref e3d8b8142a65f19d3ac4bdfa0108c8641df6eb12
+./.venv/bin/python scripts/generate_reference.py
+./.venv/bin/python scripts/generate_postman.py
+```
+
+После проверки сохраните в одном коммите lock, контракт OpenAPI,
+сгенерированный справочник и коллекцию Postman.

@@ -15,6 +15,7 @@ DOCS = ROOT / "docs"
 GUIDES = (
     "getting-started/postman.md",
     "developers/modules/overview.md",
+    "developers/modules/compatibility.md",
     "developers/modules/cli.md",
     "developers/modules/manifest.md",
     "developers/modules/profiles.md",

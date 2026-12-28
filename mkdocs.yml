@@ -24,6 +24,7 @@ nav:
       - Мониторинг сотрудников: desktop/employee-monitoring.md
   - Разработка модулей:
       - Как устроен модуль: developers/modules/overview.md
+      - Совместимость и версии: developers/modules/compatibility.md
       - Первый модуль и CLI: developers/modules/cli.md
       - Манифест: developers/modules/manifest.md
       - Среда выполнения: developers/modules/profiles.md

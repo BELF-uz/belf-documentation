@@ -32,6 +32,14 @@ def page(relative: str) -> str:
 
 
 class ProductDocumentationTests(unittest.TestCase):
+    def test_module_acceptance_matrix(self) -> None:
+        content = page("developers/modules/compatibility.md")
+        for phrase in ("Windows", "24 часа", "72 часа", "закрытый канал",
+                       "проверка на чистой машине", "в браузере", "приёмка"):
+            self.assertIn(phrase, content)
+        self.assertIn("организация → модуль → право", page("security/commercial-modules.md"))
+        self.assertIn("не гарантирует невозможность копирования", page("security/commercial-modules.md"))
+
     def test_product_pages_exist_and_are_in_navigation(self) -> None:
         configured = nav_paths(yaml.safe_load((ROOT / "mkdocs.yml").read_text("utf-8"))["nav"])
 

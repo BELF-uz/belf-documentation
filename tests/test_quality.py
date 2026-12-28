@@ -137,6 +137,19 @@ curl -X POST -H "Idempotency-Key: $BELF_REQUEST_ID" https://cloud.belf.uz/api/v1
             messages = "\n".join(str(item) for item in check_examples(root))
             self.assertIn("retry changes UUID", messages)
 
+    def test_reviewed_sources_are_exact_and_separate_from_releases(self) -> None:
+        page = (ROOT / "docs/developers/modules/compatibility.md").read_text("utf-8")
+        sources = {
+            "belf-sdk": "98c265704abe8b3056e3d43e5082c88831efd7311c02fad339cd919c191a4765",
+            "belf-saas": "ee1c92fee5eac69f5badd0228c32f36d97c02ab0",
+            "belf-client": "c5b74e707e3501f6a304b26d3ece5315d3a74f57",
+            "belf-employee-monitoring": "5c58b346dedbfc09b7bd111ff609c1e85a079742c6c2a7d68f66b477a3380bde",
+        }
+        for repo, revision in sources.items():
+            self.assertIn(f"https://github.com/BELF-uz/{repo}/commit/{revision}", page)
+        self.assertIn("https://github.com/BELF-uz/BELF-releases/releases/tag/v2.0.2", page)
+        self.assertNotIn("/commit/main", page)
+
     def test_repository_passes_the_combined_offline_checker(self) -> None:
         self.assertEqual(run_checks(ROOT), [])
 
